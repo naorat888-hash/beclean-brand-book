@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeClean – ספר מותג מלא</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* צבעי מותג BeClean — נגזרו ישירות מהלוגו */
+  --blue-dark:#0A3D91;     /* כחול עמוק — פינת לוגו כהה */
+  --blue:#1358C4;          /* כחול ראשי — אותיות Be Clean */
+  --blue-mid:#1A6BD6;      /* כחול בינוני */
+  --blue-light:#4A90E2;    /* כחול בהיר */
+  --blue-pale:#E8F1FD;     /* כחול רקע */
+  --gold:#C9A832;          /* צהוב-זהב — ספה בלוגו */
+  --gold-bright:#F9C61F;   /* זהב בהיר לבולטות */
+  --gold-bg:#FDF8E8;
+  --white:#fff;--bg:#F6F9FF;--gray:#EEF2F8;--text:#4A5568;--dark:#0F1B35;
+  --green:#1E7E34;--green-bg:#EAF7ED;--red:#B91C1C;--red-bg:#FEF2F2;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--dark);direction:rtl}
+
+/* ── PROGRESS ── */
+#prog{position:fixed;top:0;right:0;height:4px;background:var(--gold);z-index:1001;transition:width .1s}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;background:rgba(10,61,145,.97);backdrop-filter:blur(16px);
+  z-index:1000;padding:8px 36px;display:flex;justify-content:space-between;align-items:center;
+  box-shadow:0 2px 28px rgba(0,0,0,.3);transform:translateY(-100%);transition:transform .3s;
+  border-bottom:1px solid rgba(255,255,255,.1)}
+nav.show{transform:translateY(0)}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-logo{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.3)}
+.nav-brand-text{color:#fff;font-weight:900;font-size:1.1rem}
+.nav-brand-text span{color:var(--gold-bright)}
+.nav-links{display:flex;gap:18px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.82rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:linear-gradient(155deg,#061430 0%,#0A3D91 45%,#1358C4 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:60px 24px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-30%;right:-10%;width:650px;height:650px;
+  background:radial-gradient(circle,rgba(74,144,226,.12) 0%,transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-30%;left:-8%;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(201,168,50,.06) 0%,transparent 70%);border-radius:50%}
+/* floating dots */
+.hero-dot{position:absolute;border-radius:50%;opacity:.15}
+.hero-logo-wrap{position:relative;margin-bottom:32px;z-index:1}
+.hero-logo-ring{position:absolute;inset:-10px;border-radius:50%;
+  border:2px solid rgba(201,168,50,.35);animation:spin 12s linear infinite}
+.hero-logo-ring2{position:absolute;inset:-20px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.1);animation:spin 20s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-logo{width:200px;height:200px;border-radius:50%;object-fit:cover;
+  border:4px solid rgba(255,255,255,.3);box-shadow:0 0 0 8px rgba(19,88,196,.3),0 24px 64px rgba(0,0,0,.5);
+  display:block;position:relative;z-index:1}
+.logo-fallback{width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08);
+  border:4px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;
+  font-size:4rem;position:relative;z-index:1}
+.hero-pill{background:linear-gradient(90deg,rgba(201,168,50,.25),rgba(249,198,31,.15));
+  border:1px solid rgba(201,168,50,.5);
+  color:#F9C61F;padding:7px 24px;border-radius:100px;font-size:.72rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;position:relative;z-index:1}
+.hero h1{font-size:4rem;font-weight:900;color:#fff;line-height:1.05;margin-bottom:14px;
+  position:relative;z-index:1;letter-spacing:-1px}
+.hero h1 span{color:var(--gold-bright);text-shadow:0 0 40px rgba(249,198,31,.3)}
+.hero-sub{font-size:1.2rem;color:rgba(255,255,255,.7);font-weight:300;margin-bottom:52px;
+  max-width:500px;line-height:1.8;position:relative;z-index:1;letter-spacing:.2px}
+.hero-divider{width:1px;height:40px;background:rgba(255,255,255,.2);position:relative;z-index:1}
+.hero-stats{display:flex;gap:0;position:relative;z-index:1;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:20px;padding:8px;backdrop-filter:blur(8px)}
+.hero-stat{padding:18px 36px;text-align:center;position:relative}
+.hero-stat:not(:last-child)::after{content:'';position:absolute;left:0;top:20%;bottom:20%;
+  width:1px;background:rgba(255,255,255,.15)}
+.hero-stat .num{font-size:2.2rem;font-weight:900;color:var(--gold-bright);line-height:1;
+  text-shadow:0 0 20px rgba(249,198,31,.25)}
+.hero-stat .lbl{font-size:.78rem;color:rgba(255,255,255,.6);margin-top:5px;font-weight:500}
+.scroll-hint{position:absolute;bottom:28px;color:rgba(255,255,255,.4);font-size:.76rem;
+  display:flex;flex-direction:column;align-items:center;gap:6px;z-index:1}
+.bounce{animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* ── SECTIONS ── */
+section{padding:88px 24px}
+.container{max-width:1100px;margin:0 auto}
+.sec-label{font-size:.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--blue);margin-bottom:8px}
+.sec-title{font-size:2.4rem;font-weight:800;color:var(--dark);line-height:1.2;margin-bottom:14px}
+.sec-title span{color:var(--blue)}
+.sec-sub{font-size:1.05rem;color:var(--text);line-height:1.8;max-width:620px;margin-bottom:52px}
+.bar{width:56px;height:4px;background:linear-gradient(90deg,var(--blue),var(--blue-light));
+  border-radius:2px;margin-bottom:48px}
+
+.s-white{background:#fff}
+.s-gray{background:var(--bg)}
+.s-dark{background:var(--dark)}
+.s-blue{background:linear-gradient(135deg,#061430 0%,#0A3D91 50%,#1358C4 100%)}
+
+.s-dark .sec-label,.s-blue .sec-label{color:var(--gold)}
+.s-dark .sec-title,.s-blue .sec-title{color:#fff}
+.s-dark .sec-sub,.s-blue .sec-sub{color:rgba(255,255,255,.6)}
+.s-dark .bar,.s-blue .bar{background:linear-gradient(90deg,var(--gold),#FFB300)}
+
+/* ── FADE IN ── */
+.fi{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.fi.vis{opacity:1;transform:none}
+
+/* ── GRID HELPERS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-text p{font-size:1.05rem;line-height:1.9;color:var(--text);margin-bottom:22px}
+.val-card{display:flex;gap:16px;align-items:flex-start;padding:20px;
+  background:var(--bg);border-radius:14px;border-right:4px solid var(--blue);margin-bottom:14px}
+.val-icon{font-size:1.8rem;flex-shrink:0}
+.val-card h4{font-weight:700;margin-bottom:4px}
+.val-card p{font-size:.88rem;color:var(--text)}
+
+/* ── POSITIONING ── */
+.pos-cards{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pos-no{background:#FFF3F3;border:2px solid #FFCDD2;border-radius:20px;padding:36px}
+.pos-yes{background:var(--green-bg);border:2px solid #C5E1A5;border-radius:20px;padding:36px}
+.pos-no h3{color:var(--red);font-size:1.2rem;font-weight:800;margin-bottom:22px}
+.pos-yes h3{color:var(--green);font-size:1.2rem;font-weight:800;margin-bottom:22px}
+.pos-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.pos-list li{display:flex;align-items:center;gap:12px;font-size:.97rem;font-weight:500}
+
+/* ── SERVICES ── */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc-card{background:#fff;border-radius:20px;padding:30px 26px;
+  box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.05);
+  transition:all .3s}
+.svc-card:hover{transform:translateY(-5px);box-shadow:0 14px 44px rgba(21,101,192,.14);border-color:var(--blue-light)}
+.svc-icon{font-size:2.4rem;display:block;margin-bottom:14px}
+.svc-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.svc-card p{font-size:.85rem;color:var(--text);line-height:1.7}
+.svc-card.featured{background:linear-gradient(135deg,var(--blue),var(--blue-mid));border:none}
+.svc-card.featured h3,.svc-card.featured p{color:#fff}
+.svc-card.featured p{color:rgba(255,255,255,.8)}
+
+/* ── PROCESS ── */
+.process-box{background:#fff;border-radius:24px;padding:52px;box-shadow:0 8px 40px rgba(0,0,0,.07)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-bottom:40px}
+.process-steps::before{content:'';position:absolute;top:28px;right:12.5%;left:12.5%;
+  height:2px;background:linear-gradient(90deg,var(--blue-light),var(--blue));z-index:0}
+.p-step{text-align:center;position:relative;z-index:1}
+.p-dot{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-light));
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 14px;
+  box-shadow:0 4px 16px rgba(21,101,192,.3)}
+.p-step h4{font-size:.9rem;font-weight:700;margin-bottom:4px}
+.p-step p{font-size:.78rem;color:var(--text)}
+.process-note{background:var(--blue-pale);border-right:4px solid var(--blue);border-radius:12px;padding:20px 24px}
+.process-note p{font-size:.93rem;color:var(--dark);line-height:1.7}
+
+/* ── EXPERTISE ── */
+.exp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.exp-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:30px}
+.exp-card h3{color:#fff;font-size:1.1rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.exp-sub{font-size:.82rem;color:rgba(255,255,255,.5);margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.88);padding:5px 13px;border-radius:100px;font-size:.8rem;font-weight:500}
+.tag.hl{background:rgba(249,168,37,.18);border-color:rgba(249,168,37,.38);color:#FFE082}
+
+/* ── VALUE PROP ── */
+.vals-row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.val-big{text-align:center;padding:36px 28px;background:#fff;border-radius:22px;width:175px;
+  box-shadow:0 8px 30px rgba(21,101,192,.09);transition:all .3s;cursor:default}
+.val-big:hover{transform:scale(1.06);box-shadow:0 18px 50px rgba(21,101,192,.18)}
+.val-big .em{font-size:2.4rem;display:block;margin-bottom:14px}
+.val-big .tx{font-size:.95rem;font-weight:700;line-height:1.4}
+.no-promise{background:var(--gold-bg);border-right:4px solid var(--gold);border-radius:14px;
+  padding:22px 28px;margin-top:44px;max-width:700px;margin-left:auto;margin-right:auto}
+.no-promise p{font-size:.93rem;line-height:1.8}
+
+/* ── COMMITMENT ── */
+.commit-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.commit-yes{background:var(--green-bg);border:2px solid #A5D6A7;border-radius:20px;padding:36px}
+.commit-no{background:var(--red-bg);border:2px solid #FFCDD2;border-radius:20px;padding:36px}
+.commit-yes h3{color:var(--green);font-size:1.1rem;font-weight:800;margin-bottom:20px}
+.commit-no h3{color:var(--red);font-size:1.1rem;font-weight:800;margin-bottom:20px}
+.commit-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.commit-list li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;line-height:1.6}
+.commit-list li span{flex-shrink:0;font-size:1rem}
+
+/* ── PRE-SERVICE ── */
+.pre-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pre-item{background:#fff;border-radius:14px;padding:20px 22px;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;gap:14px;align-items:flex-start}
+.pre-num{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;flex-shrink:0}
+.pre-item p{font-size:.88rem;color:var(--text);line-height:1.6}
+
+/* ── OBJECTIONS ── */
+.obj-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.obj-tab{padding:8px 18px;border-radius:100px;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.8);
+  font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Rubik',sans-serif}
+.obj-tab.active{background:var(--gold);border-color:var(--gold);color:#1A1A2E}
+.obj-panel{display:none}
+.obj-panel.active{display:flex;flex-direction:column;gap:14px}
+.obj-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden}
+.obj-q{padding:18px 24px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.obj-q-text{display:flex;flex-direction:column;gap:4px}
+.obj-q-label{font-size:.68rem;font-weight:700;letter-spacing:2px;color:rgba(249,168,37,.8);text-transform:uppercase}
+.obj-q-q{font-size:.97rem;font-weight:600;color:#fff}
+.obj-arrow{font-size:.9rem;color:rgba(255,255,255,.5);transition:transform .2s;flex-shrink:0}
+.obj-item.open .obj-arrow{transform:rotate(180deg)}
+.obj-a{display:none;padding:0 24px 20px}
+.obj-item.open .obj-a{display:block}
+.obj-a-label{font-size:.68rem;font-weight:700;letter-spacing:2px;color:#86efac;text-transform:uppercase;margin-bottom:6px}
+.obj-a p{font-size:.92rem;color:rgba(255,255,255,.78);line-height:1.7}
+.hidden-objs{background:rgba(249,168,37,.08);border:1px solid rgba(249,168,37,.25);
+  border-radius:20px;padding:36px;margin-top:28px}
+.hidden-objs h3{color:var(--gold);font-size:1.1rem;font-weight:700;margin-bottom:20px}
+.hidden-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.hidden-list li{display:flex;align-items:center;gap:12px;font-size:.92rem;color:rgba(255,255,255,.8)}
+.hidden-list li::before{content:'•';color:var(--gold);font-size:1.2rem;flex-shrink:0}
+.top5{background:rgba(255,255,255,.06);border-radius:20px;padding:36px;margin-top:28px}
+.top5 h3{color:#fff;font-size:1.1rem;font-weight:700;margin-bottom:20px;text-align:center}
+.top5-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.top5-item{text-align:center;padding:20px 12px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);border-radius:16px}
+.top5-item .em{font-size:1.8rem;display:block;margin-bottom:10px}
+.top5-item p{font-size:.78rem;color:rgba(255,255,255,.75);line-height:1.5;font-weight:500}
+
+/* ── WHATSAPP SCRIPTS ── */
+.wa-grid{display:flex;flex-direction:column;gap:24px}
+.wa-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.wa-head{background:linear-gradient(90deg,#25D366,#128C7E);padding:16px 24px;
+  display:flex;justify-content:space-between;align-items:center}
+.wa-head h3{color:#fff;font-size:.95rem;font-weight:700}
+.wa-copy{background:rgba(255,255,255,.2);border:none;color:#fff;padding:6px 16px;
+  border-radius:100px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Rubik',sans-serif}
+.wa-copy:hover{background:rgba(255,255,255,.35)}
+.wa-copy.copied{background:rgba(0,0,0,.2)}
+.wa-body{padding:24px;background:#ECE5DD}
+.wa-bubble{background:#fff;border-radius:12px 12px 12px 0;padding:16px 20px;
+  max-width:85%;box-shadow:0 1px 4px rgba(0,0,0,.1);white-space:pre-wrap;
+  font-size:.88rem;line-height:1.8;color:var(--dark)}
+.wa-time{text-align:left;font-size:.72rem;color:rgba(0,0,0,.4);margin-top:6px;padding-right:8px}
+
+/* ── AUDIENCE ── */
+.aud-card{background:#fff;border-radius:24px;padding:48px;box-shadow:0 8px 32px rgba(0,0,0,.06);
+  display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.aud-avatar{text-align:center}
+.aud-circle{width:100px;height:100px;background:linear-gradient(135deg,var(--blue),var(--blue-light));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:3rem;margin:0 auto 14px}
+.aud-name{font-size:1.2rem;font-weight:700}
+.aud-age{font-size:.88rem;color:var(--text);margin-top:3px}
+.aud-traits{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trait{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--bg);
+  border-radius:12px;font-size:.9rem;font-weight:500}
+.trait .em{font-size:1.2rem}
+
+/* ── CONTENT STRATEGY ── */
+.cont-card{background:#fff;border-radius:20px;padding:30px;box-shadow:0 4px 18px rgba(0,0,0,.06);text-align:center}
+.cont-card .em{font-size:2.8rem;display:block;margin-bottom:18px}
+.cont-card h3{font-size:1.05rem;font-weight:700;margin-bottom:10px}
+.cont-card p{font-size:.87rem;color:var(--text);line-height:1.7}
+
+/* ── PARTNERSHIPS ── */
+.flow-box{background:#fff;border-radius:24px;padding:44px;box-shadow:0 8px 32px rgba(0,0,0,.06)}
+.flow-inner{display:flex;align-items:center;justify-content:center;gap:0}
+.flow-step{flex:1;text-align:center;padding:0 20px}
+.flow-dot{width:60px;height:60px;background:var(--blue-pale);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin:0 auto 14px}
+.flow-step h3{font-size:.9rem;font-weight:700;margin-bottom:5px}
+.flow-step p{font-size:.78rem;color:var(--text)}
+.flow-arr{font-size:1.4rem;color:var(--blue-light);flex-shrink:0;transform:rotate(180deg)}
+
+/* ── STRENGTHS ── */
+.str-card{text-align:center;padding:30px 18px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.13);border-radius:18px;transition:all .3s}
+.str-card:hover{background:rgba(255,255,255,.12);transform:translateY(-4px)}
+.str-card .em{font-size:2.3rem;display:block;margin-bottom:14px}
+.str-card p{font-size:.87rem;color:rgba(255,255,255,.82);font-weight:500}
+
+/* ── CHALLENGES ── */
+.chal-card{background:#fff;border-radius:18px;padding:28px;
+  box-shadow:0 4px 18px rgba(0,0,0,.06);border-top:4px solid var(--red)}
+.chal-card h3{font-size:1rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.chal-card p{font-size:.87rem;color:var(--text);line-height:1.7}
+
+/* ── GROWTH ── */
+.grow-card{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);
+  border-radius:20px;padding:32px;display:flex;gap:20px;align-items:flex-start}
+.grow-card.gold{background:rgba(249,168,37,.22);border-color:rgba(249,168,37,.55)}
+.grow-icon{width:56px;height:56px;background:rgba(255,255,255,.18);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+.grow-card h3{color:#fff;font-size:1.05rem;font-weight:800;margin-bottom:9px}
+.grow-card.gold h3{color:#FFE082}
+.grow-card p{font-size:.88rem;color:rgba(255,255,255,.88);line-height:1.7}
+
+/* ── MONDAY ── */
+.board-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.board-head{background:var(--blue);padding:18px 22px;display:flex;align-items:center;gap:10px}
+.board-head h3{color:#fff;font-size:.95rem;font-weight:700}
+.board-head .em{font-size:1.2rem}
+.board-body{padding:18px 22px;display:flex;flex-direction:column;gap:8px}
+.pill{padding:7px 13px;border-radius:8px;font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:7px}
+.p-blue{background:#E3F2FD;color:var(--blue)}
+.p-yellow{background:#FFF8E1;color:#F57F17}
+.p-green{background:var(--green-bg);color:var(--green)}
+.p-red{background:var(--red-bg);color:var(--red)}
+.p-purple{background:#F3E5F5;color:#6A1B9A}
+.p-gray{background:#F5F5F5;color:#616161}
+
+/* ── BRAND VOICE ── */
+.quote-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  border-radius:20px;padding:34px 30px;position:relative}
+.quote-card::before{content:'"';position:absolute;top:14px;right:22px;
+  font-size:4rem;color:rgba(249,168,37,.28);font-family:Georgia,serif;line-height:1}
+.quote-card p{font-size:1.05rem;font-weight:600;color:#fff;line-height:1.6;position:relative;z-index:1}
+.brand-4{background:rgba(249,168,37,.1);border:1px solid rgba(249,168,37,.22);
+  border-radius:20px;padding:36px;margin-top:36px;text-align:center}
+.brand-4-title{font-size:.72rem;font-weight:700;letter-spacing:3px;color:var(--gold);
+  text-transform:uppercase;margin-bottom:22px}
+.brand-4-row{display:flex;justify-content:center;gap:36px;flex-wrap:wrap}
+.brand-4-item{text-align:center}
+.brand-4-item .em{font-size:2rem;display:block;margin-bottom:8px}
+.brand-4-item p{color:#fff;font-weight:700;font-size:.9rem}
+
+/* ── MISSION ── */
+.mission-box{background:#fff;border-radius:24px;padding:56px;
+  box-shadow:0 16px 56px rgba(0,0,0,.08);text-align:center;max-width:820px;margin:0 auto}
+.mission-box .big-em{font-size:3.5rem;display:block;margin-bottom:22px}
+.mission-box h2{font-size:1.9rem;font-weight:800;margin-bottom:22px}
+.mission-flow{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:28px 0}
+.m-step{background:var(--blue-pale);color:var(--blue);padding:8px 18px;
+  border-radius:100px;font-size:.88rem;font-weight:600}
+.m-arr{color:var(--blue-light);font-size:1.1rem}
+.mission-box .final{font-size:1rem;color:var(--text);line-height:1.8;max-width:580px;margin:0 auto}
+
+/* ── FOOTER ── */
+footer{background:linear-gradient(135deg,#061430,#0A3D91);padding:52px 24px;text-align:center;
+  border-top:1px solid rgba(255,255,255,.08)}
+.ft-logo{width:72px;height:72px;border-radius:50%;object-fit:cover;
+  border:3px solid rgba(255,255,255,.25);margin:0 auto 18px;display:block;
+  box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.ft-brand{font-size:2rem;font-weight:900;color:#fff;margin-bottom:8px;letter-spacing:-0.5px}
+.ft-brand span{color:var(--gold-bright)}
+footer p{color:rgba(255,255,255,.38);font-size:.82rem}
+.ft-divider{width:40px;height:2px;background:var(--gold-bright);margin:16px auto;border-radius:2px;opacity:.4}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero h1{font-size:2.6rem}
+  .hero-stats{gap:28px}
+  .about-grid,.g2,.g3,.g4,.pos-cards,.commit-grid,.exp-grid,.aud-card,.aud-traits,
+  .top5-grid,.svc-grid{grid-template-columns:1fr}
+  .flow-inner{flex-direction:column}
+  .flow-arr{transform:rotate(90deg)}
+  .mission-box{padding:36px 22px}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<nav id="navbar">
+  <div class="nav-brand">
+    <img src="beclean-logo.jpg" alt="BeClean" class="nav-logo">
+    <div class="nav-brand-text">Be<span>Clean</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">מי אנחנו</a></li>
+    <li><a href="#services">שירותים</a></li>
+    <li><a href="#process">תהליך</a></li>
+    <li><a href="#objections">התנגדויות</a></li>
+    <li><a href="#scripts">סקריפטים</a></li>
+    <li><a href="#crm">Monday</a></li>
+    <li><a href="#mission">משימה</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-logo-wrap">
+    <div class="hero-logo-ring"></div>
+    <div class="hero-logo-ring2"></div>
+    <img src="beclean-logo.jpg" alt="BeClean" class="hero-logo"
+         onerror="this.style.display='none';document.getElementById('logo-fb').style.display='flex'">
+    <div id="logo-fb" class="logo-fallback" style="display:none">🧼</div>
+  </div>
+  <div class="hero-pill">✦ ספר מותג מלא · 2024 ✦</div>
+  <h1>Be<span>Clean</span></h1>
+  <p class="hero-sub">מומחיות, אחריות ושקט נפשי<br>שירותי ניקוי מתקדמים</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">5+</div><div class="lbl">שנות ניסיון</div></div>
+    <div class="hero-stat"><div class="num">אלפי</div><div class="lbl">לקוחות מרוצים</div></div>
+    <div class="hero-stat"><div class="num">מאות</div><div class="lbl">ביקורות חיוביות</div></div>
+  </div>
+  <div class="scroll-hint"><span>גלול למטה לקרוא עוד</span><span class="bounce">↓</span></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     WHO WE ARE
+════════════════════════════════════════════════════ -->
+<section class="s-white" id="about">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">הסיפור שלנו</div>
+      <h2 class="sec-title">מי <span>אנחנו</span>?</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="about-grid">
+      <div class="fi">
+        <p>BeClean היא חברת ניקוי מקצועית שקיימת <strong>5–6 שנים</strong>, מתמחה בניקוי ריפודים, שטיחים, מזרנים, מזגנים ועוד.</p>
+        <p>אנחנו לא מוכרים ניקיון. אנחנו מוכרים <strong>מומחיות, אחריות ושקט נפשי</strong>. כשלקוח מחזיק ספה יקרה, שטיח יקר, בד רגיש או מזגן — הוא לא מחפש את הזול. הוא מחפש את BeClean.</p>
+        <p>החזון שלנו: <strong>להיות חברת הניקוי המקצועית והמובילה בישראל</strong> בתחום ניקוי ריפודים, מזגנים ופוליש אבן.</p>
+      </div>
+      <div class="fi">
+        <div class="val-card"><span class="val-icon">🧼</span><div><h4>מומחיות אמיתית</h4><p>ידע מעמיק בסוגי בדים, חומרים וטכניקות ניקוי מתקדמות לכל סיטואציה</p></div></div>
+        <div class="val-card"><span class="val-icon">🛡️</span><div><h4>אחריות מלאה</h4><p>לוקחים אחריות על כל עבודה — מבדים עדינים ועד מזגנים עם מים וחשמל</p></div></div>
+        <div class="val-card"><span class="val-icon">😌</span><div><h4>שקט נפשי</h4><p>הלקוח יודע שהרכוש שלו בידיים הנכונות עם ציוד וחומרים ברמה הגבוהה ביותר</p></div></div>
+        <div class="val-card"><span class="val-icon">🏡</span><div><h4>בית בריא יותר</h4><p>ניקוי מקצועי = אוויר נקי, חיטוי חיידקים, הסרת קרדיות אבק, סביבה בריאה</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     POSITIONING
+════════════════════════════════════════════════════ -->
+<section class="s-gray" id="positioning">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">מיצוב המותג</div>
+      <h2 class="sec-title">מה <span>אנחנו</span> ומה לא</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="pos-cards fi">
+      <div class="pos-no">
+        <h3>❌ אנחנו לא</h3>
+        <ul class="pos-list">
+          <li>🚫 חברת ניקיון זולה</li>
+          <li>🚫 "מישהו עם מכונה"</li>
+          <li>🚫 שטיפה בלחץ ותו לא</li>
+          <li>🚫 שירות בסיסי ללא ידע</li>
+          <li>🚫 מחיר הוא הגורם המרכזי</li>
+          <li>🚫 מבטיחים 100% הסרת כתמים</li>
+        </ul>
+      </div>
+      <div class="pos-yes">
+        <h3>✅ אנחנו כן</h3>
+        <ul class="pos-list">
+          <li>✔️ מומחים בכל סוגי הבדים</li>
+          <li>✔️ נותני אחריות על עבודתנו</li>
+          <li>✔️ מבינים מזגנים לעומק</li>
+          <li>✔️ מתמודדים עם מקרים מורכבים</li>
+          <li>✔️ שומרים על רכוש יקר</li>
+          <li>✔️ עושים תיאום ציפיות ישיר ויושר</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════════════════ -->
+<section class="s-white" id="services">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">מה אנחנו עושים</div>
+      <h2 class="sec-title">ה<span>שירותים</span> שלנו</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="svc-grid fi">
+      <div class="svc-card"><span class="svc-icon">🛋️</span><h3>ספות</h3><p>סינטטי, פשתן, כותנה, אימפלה, נוצות, עור, בוקלה, מיקרופייבר — ניקוי מקצועי לכל סוג בד</p></div>
+      <div class="svc-card"><span class="svc-icon">🪣</span><h3>שטיחים</h3><p>פרסי, מרוקאי, אפגני, צמר, שאגי, סינטטי — עדינות מקסימלית עם תוצאות מרביות</p></div>
+      <div class="svc-card"><span class="svc-icon">🛏️</span><h3>מזרנים</h3><p>כתמי שתן, כתמי זיעה, ריענון, חיטוי, פינוי קרדית אבק וחיידקים</p></div>
+      <div class="svc-card"><span class="svc-icon">❄️</span><h3>מזגנים</h3><p>עילי, מיני מרכזי, VRF — פירוק מלא, ניקוי, חיטוי, בדיקת תקינות ואחריות</p></div>
+      <div class="svc-card"><span class="svc-icon">🏡</span><h3>ריהוט חוץ</h3><p>כריות, מערכות ישיבה חיצוניות, כיסאות — ניקוי עמיד ומקצועי</p></div>
+      <div class="svc-card"><span class="svc-icon">🚗</span><h3>רכבים</h3><p>מושבים, ריפודים, ניקוי עמוק של הפנים — מקצועי וזהיר עם חומרים מותאמים</p></div>
+      <div class="svc-card"><span class="svc-icon">✨</span><h3>פוליש אבן</h3><p>אבן טבעית, שיש, טרצו, גרניט, פורצלן — שיקום ושיפור מראה הרצפות</p></div>
+      <div class="svc-card"><span class="svc-icon">🪑</span><h3>כיסאות</h3><p>כיסאות פינת אוכל, כיסאות משרד, כסאות מתנפחים — ניקוי מושלם</p></div>
+      <div class="svc-card featured"><span class="svc-icon">⭐</span><h3>VRF – יוקרה</h3><p>מערכות מיזוג מרכזיות לוילות ומשרדים — תמחור גבוה, ניסיון מיוחד</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     PROCESS
+════════════════════════════════════════════════════ -->
+<section class="s-gray" id="process">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">הטכנולוגיה שלנו</div>
+      <h2 class="sec-title">תהליך <span>הזרקה-יניקה</span></h2>
+      <p class="sec-sub">השיטה המקצועית שמאפשרת ניקוי לעומק — בבית הלקוח, ללא פירוק ריהוט</p>
+      <div class="bar"></div>
+    </div>
+    <div class="process-box fi">
+      <div class="process-steps">
+        <div class="p-step"><div class="p-dot">🧪</div><h4>ריסוס אנטיבקטריאלי</h4><p>חומר מיוחד ממיס ומרים אבק, לכלוך וחיידקים מהריפוד</p></div>
+        <div class="p-step"><div class="p-dot">💧</div><h4>הזרקת מים בלחץ</h4><p>מכונה מקצועית מזריקה מים בלחץ גבוה לעומק הבד</p></div>
+        <div class="p-step"><div class="p-dot">🌀</div><h4>יניקה חזרה</h4><p>המים נשאבים בחזרה עם כל הלכלוך — ניתן לראות את המים השחורים</p></div>
+        <div class="p-step"><div class="p-dot">✅</div><h4>ייבוש 6–12 שעות</h4><p>הריפוד נשאר לח כמו אחרי כביסה — זמן ייבוש ממוצע 6–12 שעות</p></div>
+      </div>
+      <div class="process-note">
+        <p>⏱️ <strong>זמן עבודה:</strong> ניקוי סטנדרטי לוקח 40 דקות עד שעה וחצי. זמן ייבוש ממוצע 6–12 שעות, ובמקרים מסוימים עד 24 שעות ויותר — תלוי בסוג הבד, מיקום הפריט, אוורור ועונת השנה.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     EXPERTISE
+════════════════════════════════════════════════════ -->
+<section class="s-dark" id="expertise">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">הידע שמבדיל</div>
+      <h2 class="sec-title" style="color:#fff">ה<span style="color:var(--gold)">התמחויות</span> שלנו</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="exp-grid fi">
+      <div class="exp-card">
+        <h3>🧵 סוגי בדים — כל אחד שונה</h3>
+        <p class="exp-sub">כל בד דורש גישה, חומרים וטכניקה שונים — זה הידע שלנו</p>
+        <div class="tags">
+          <span class="tag hl">פשתן — עדין, סיכון השחמות</span>
+          <span class="tag hl">נוצות — מינימום מים</span>
+          <span class="tag hl">אימפלה — יוקרה, סופח</span>
+          <span class="tag hl">כותנה — רגיש, דורש ניסיון</span>
+          <span class="tag">עור — חומרים ייעודיים</span>
+          <span class="tag">בוקלה</span>
+          <span class="tag">מיקרופייבר</span>
+          <span class="tag">סינטטי</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <h3>❄️ מזגנים — מעבר לשטיפה</h3>
+        <p class="exp-sub">רוב המתחרים שוטפים סוללה ומסיימים. אנחנו עושים הרבה יותר</p>
+        <div class="tags">
+          <span class="tag hl">VRF — 4–15 יחידות פנימיות</span>
+          <span class="tag hl">מיני מרכזי</span>
+          <span class="tag">פילטרים — פירוק ושטיפה</span>
+          <span class="tag">טורבינה (מאיץ)</span>
+          <span class="tag">סוללה — חיטוי עמוק</span>
+          <span class="tag">אמבטיית ניקוז</span>
+          <span class="tag">בדיקת תקינות</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <h3>🪨 שטיחים — עדינות ומקצועיות</h3>
+        <p class="exp-sub">מטיפול עדין בצמר ועד ניקוי עמוק של שטיח שאגי</p>
+        <div class="tags">
+          <span class="tag hl">צמר — עדינות מיוחדת</span>
+          <span class="tag">פרסי</span>
+          <span class="tag">מרוקאי</span>
+          <span class="tag">אפגני</span>
+          <span class="tag">שאגי</span>
+          <span class="tag">סינטטי</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <h3>💡 הגישה שלנו</h3>
+        <p class="exp-sub">לפני כל עבודה — אבחון ולא ניחוש</p>
+        <div class="tags">
+          <span class="tag hl">אבחון סוג הבד</span>
+          <span class="tag hl">חומרים מותאמים</span>
+          <span class="tag">תיאום ציפיות ישיר</span>
+          <span class="tag">שמירה על נפח נוצות</span>
+          <span class="tag">בדיקה לפני/אחרי</span>
+          <span class="tag">הכשרה מקצועית</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     VALUE PROPOSITION
+════════════════════════════════════════════════════ -->
+<section class="s-gray" id="value">
+  <div class="container">
+    <div class="fi" style="text-align:center">
+      <div class="sec-label">הלב של המותג</div>
+      <h2 class="sec-title">מה הלקוח <span>באמת קונה</span>?</h2>
+      <p class="sec-sub" style="margin:0 auto 52px">הוא לא קונה ניקיון — הוא קונה 5 דברים חיוניים</p>
+    </div>
+    <div class="vals-row fi">
+      <div class="val-big"><span class="em">🏠</span><div class="tx">בית נקי ומטופח</div></div>
+      <div class="val-big"><span class="em">💚</span><div class="tx">בית בריא יותר</div></div>
+      <div class="val-big"><span class="em">💨</span><div class="tx">אוויר נקי</div></div>
+      <div class="val-big"><span class="em">💎</span><div class="tx">שמירה על הרכוש</div></div>
+      <div class="val-big"><span class="em">😌</span><div class="tx">שקט נפשי</div></div>
+    </div>
+    <div class="no-promise fi">
+      <p>⚠️ <strong>מה לא להבטיח לעולם:</strong> "כל הכתמים ירדו" / "100% הצלחה" / "ריח ייעלם בוודאות" / "כמו חדש". תמיד אומרים: <strong>"נעשה את המקסימום"</strong> — כי יושר בונה אמון לטווח ארוך.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     COMMITMENT
+════════════════════════════════════════════════════ -->
+<section class="s-white" id="commitment">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">תנאי השירות</div>
+      <h2 class="sec-title">מה <span>מבטיחים</span> — ומה לא</h2>
+      <p class="sec-sub">שקיפות מלאה עם הלקוח לפני העבודה = אמון ארוך טווח</p>
+      <div class="bar"></div>
+    </div>
+    <div class="commit-grid fi">
+      <div class="commit-yes">
+        <h3>✅ מה אנחנו מתחייבים</h3>
+        <ul class="commit-list">
+          <li><span>✔️</span> ניקוי מלא וחיטוי מלא</li>
+          <li><span>✔️</span> הסרת אבק, לכלוך, חיידקים וריחות לא נעימים</li>
+          <li><span>✔️</span> שימוש בציוד ובחומרים המתקדמים ביותר בשוק</li>
+          <li><span>✔️</span> לכל סוג בד — החומר והטכניקה המותאמים לו</li>
+          <li><span>✔️</span> ניסיון שנים + הכשרה מקצועית לכל עובד</li>
+          <li><span>✔️</span> עבודה עם קבלות והבטחת איכות</li>
+          <li><span>✔️</span> תיאום ציפיות ישיר לפני תחילת העבודה</li>
+        </ul>
+      </div>
+      <div class="commit-no">
+        <h3>⚠️ מה לא בשליטתנו</h3>
+        <ul class="commit-list">
+          <li><span>🔸</span> הסרה מלאה של כל כתם — תלוי בסוג הבד, סוג הכתם וגילו</li>
+          <li><span>🔸</span> כתמי אקונומיקה, לק, דיו, שמן, דם שנטמע עמוק</li>
+          <li><span>🔸</span> שחרות שנגרמת מבלאי/שחיקה של סיבי הריפוד — לא לכלוך</li>
+          <li><span>🔸</span> שיערות שנתקעו עמוק בסיב הבד</li>
+          <li><span>🔸</span> ריח שתן כבד מאוד שחדר עמוק לספוג</li>
+          <li><span>🔸</span> ריח זמני אחרי ניקוי מזגן — לחות שמשתחררת, עוברת תוך 24–48 שעות</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     PRE-SERVICE CHECKLIST
+════════════════════════════════════════════════════ -->
+<section class="s-gray" id="preservice">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">לפני שמגיעים</div>
+      <h2 class="sec-title">מה חשוב <span>לדעת</span> מראש</h2>
+      <p class="sec-sub">8 נקודות חשובות שצריך לעבור עם הלקוח לפני הביקור</p>
+      <div class="bar"></div>
+    </div>
+    <div class="pre-grid fi">
+      <div class="pre-item"><div class="pre-num">1</div><p><strong>זמן עבודה:</strong> ניקוי סטנדרטי לוקח 40 דקות עד שעה וחצי</p></div>
+      <div class="pre-item"><div class="pre-num">2</div><p><strong>ייבוש:</strong> 6–12 שעות בממוצע. במקרים מסוימים עד 24 שעות ויותר — תלוי בד, מיקום, אוורור ועונה</p></div>
+      <div class="pre-item"><div class="pre-num">3</div><p><strong>כתמים:</strong> אנחנו משתמשים בחומרים הטובים ביותר אך לא מתחייבים ל-100% הסרה — תלוי בסוג הבד וסוג הכתם</p></div>
+      <div class="pre-item"><div class="pre-num">4</div><p><strong>שחרות:</strong> לפעמים מדובר בבלאי/שחיקת סיבים ולא בלכלוך — לא ניתן לשחזר זאת</p></div>
+      <div class="pre-item"><div class="pre-num">5</div><p><strong>חפצים יקרי ערך:</strong> יש לעבור על הפריט יום לפני ולוודא שלא נפל כסף/תכשיטים — השואב שואב הכל</p></div>
+      <div class="pre-item"><div class="pre-num">6</div><p><strong>שיערות:</strong> שיערות שנתקעו בסיב הבד לא תמיד ניתן להסיר באופן מוחלט</p></div>
+      <div class="pre-item"><div class="pre-num">7</div><p><strong>תשלום:</strong> מזומן / אשראי / העברה בנקאית — אלא אם סוכם אחרת</p></div>
+      <div class="pre-item"><div class="pre-num">8</div><p><strong>ביטול/דחייה:</strong> יש להודיע 48 שעות לפני מועד הניקוי</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     OBJECTIONS — 6 CATEGORIES
+════════════════════════════════════════════════════ -->
+<section class="s-dark" id="objections">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">מדריך מכירות</div>
+      <h2 class="sec-title" style="color:#fff">6 <span style="color:var(--gold)">קטגוריות התנגדויות</span></h2>
+      <p class="sec-sub">הטעות של רוב העסקים — חושבים שההתנגדות היא "יקר לי". בפועל, מסתתר משהו אחר מאחורי זה.</p>
+      <div class="bar"></div>
+    </div>
+
+    <div class="fi">
+      <div class="obj-tabs">
+        <button class="obj-tab active" onclick="showTab('price')">💰 מחיר</button>
+        <button class="obj-tab" onclick="showTab('stains')">🧹 כתמים</button>
+        <button class="obj-tab" onclick="showTab('smell')">🌬️ ריח</button>
+        <button class="obj-tab" onclick="showTab('trust')">🛡️ אמון</button>
+        <button class="obj-tab" onclick="showTab('fabric')">🧵 בדים</button>
+        <button class="obj-tab" onclick="showTab('ops')">⚙️ תפעול</button>
+      </div>
+
+      <!-- PRICE -->
+      <div class="obj-panel active" id="tab-price">
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"קיבלתי מחיר זול יותר"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>הלקוח לא מבין למה אתם שווים יותר — הוא משווה מספרים. הוא לא רואה את הניסיון, האחריות, הידע, הסיכון, החומרים והשירות. <strong>לא מורידים מחיר — מעלים ערך.</strong> מסבירים מה כלול ומה לא כלול אצל המתחרים.</p></div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"זה רק ספה, מה כבר יש לעשות?"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>העבודה כוללת: <strong>זיהוי סוג הבד, התאמת חומרים, התאמת כמות מים, טיפול בכתמים, מניעת השחמות</strong>. כל בד שונה — טעות אחת יכולה להרוס ספה ב-10,000 ₪.</p></div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"המזגנים שלכם יקרים"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>המחיר הוא לא על שטיפת סוללה. המחיר על: <strong>פירוק פלסטיקה, ניקוי אמבטיית ניקוז, פתיחת סתימות, עבודה עם מים וחשמל, ואחריות מלאה</strong>. ניקוי לא מקצועי יכול לגרום נזילות, ריחות, קצר ונזק לרכיבים.</p></div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"אבל ההוא עושה ב-150 ₪"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>הלקוח לא מבין את ההבדל. <strong>רוב האנשים: לא מפרקים, לא מנקים ניקוז, לא לוקחים אחריות.</strong> "לפעמים המחיר הזול יכול לעלות ביוקר" — ונתקלנו בהרבה עבודות לא מקצועיות שגרמו לנזקים.</p></div>
+        </div>
+      </div>
+
+      <!-- STAINS -->
+      <div class="obj-panel" id="tab-stains">
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"כל הכתמים ירדו?"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>אף אחד לא יודע מראש: סוג הכתם, גילו, עומקו, החומר. <strong>אנחנו נעשה את המקסימום</strong> עם הציוד הטוב ביותר — ורוב הלקוחות מופתעים לטובה. אבל לא מבטיחים 100%.</p></div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"אם לא יורד למה לנקות?"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>ניקוי לא נועד רק להסרת כתמים. הוא גם: <strong>מחטא, מרענן, מוציא לכלוך עמוק, מסיר קרדיות אבק ומשפר משמעותית את המראה</strong> גם בלי הסרת כתם מלאה.</p></div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"השחור בשטיח לא יורד"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>הרבה פעמים שחרות בשטיחים היא <strong>שחיקה של הסיבים לאורך שנים</strong> — לא לכלוך. לא ניתן להסיר אותה כי זה נזק פיזי לבד, לא זיהום. חשוב להסביר ללקוח לפני שמתחילים.</p></div>
+        </div>
+      </div>
+
+      <!-- SMELL -->
+      <div class="obj-panel" id="tab-smell">
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"יש פיפי של כלב/חתול"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>יש לנו <strong>מנטרל ריחות שתן (50 ₪ + מע"מ)</strong> — זה לא בושם, זה חומר שמטפל במקור הריח ברמה המולקולרית. לא מבטיחים 100% אבל זה עוזר משמעותית.</p></div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"ניקיתם ועדיין יש ריח"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>לפעמים שתן ישן חדר עמוק לספוג ודורש זמן. <strong>ריח יכול להמשיך 24–48 שעות</strong> תוך כדי שהריפוד מתייבש ואז נחלש. יש לאוורר את החדר ולהפעיל מאוורר.</p></div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"אחרי ניקוי מזגן יש ריח"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>תופעה נורמלית לחלוטין. <strong>לחות ישנה וריחות שהצטברו משתחררים</strong> תוך כדי פעולת המזגן הנקי. מומלץ: 24–48 שעות עם אוורור ומאוורר — הריח נעלם לחלוטין.</p></div>
+        </div>
+      </div>
+
+      <!-- TRUST -->
+      <div class="obj-panel" id="tab-trust">
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"איך אני יודע שאתם מקצועיים?"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p><strong>מאות ביקורות, אלפי לקוחות, 5+ שנות ניסיון</strong>, מומחיות בבדים מורכבים שאחרים לא עובדים איתם. כל הצוות עבר הכשרה מקצועית וקפדנית. אנחנו עובדים עם קבלות.</p></div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"מי יגיע אליי?"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>הצוות שלנו <strong>מנוסה, מוכשר ועובד לפי נהלים מחמירים</strong>. כל עובד עבר הכשרה מקצועית בנהלי הניקוי ובטיחות הבד. הלקוח יכול לבקש פרטים על העובד המגיע.</p></div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"מה אם יקרה נזק?"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>אנחנו <strong>לוקחים אחריות מלאה</strong> על העבודה שלנו. לכן אנחנו עושים תיאום ציפיות לפני — כדי שהלקוח יבין מה נכלל ומה לא, ולא יהיו הפתעות.</p></div>
+        </div>
+      </div>
+
+      <!-- FABRIC -->
+      <div class="obj-panel" id="tab-fabric">
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"יש לי פשתן — מפחד שיהרס"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p><strong>אנחנו מתמחים בפשתן.</strong> זה בד טבעי ועדין שדורש חומרים מיוחדים ושליטה בכמויות מים — הסיכון הוא השחמות. אנחנו יודעים לעבוד איתו. עושים תיאום ציפיות לפני.</p></div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"יש לי אימפלה/נוצות/כותנה"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p><strong>אימפלה</strong> = בד יוקרתי שסופח, דורש יותר זמן וניסיון. <strong>נוצות</strong> = אחד התחומים החזקים שלנו, מינימום מים, שמירה על הנפח. <strong>כותנה</strong> = אבחון נכון קריטי. כולם בגדר ההתמחות שלנו.</p></div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"יש לי שטיח צמר — ירד נקי?"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>אפשר לנקות, אבל המטרה היא <strong>ריענון, חיטוי ושיפור</strong> — לא תמיד הסרת כתמים מלאה. שטיח צמר דורש עדינות מיוחדת וזמן. חשוב לעשות תיאום ציפיות לפני.</p></div>
+        </div>
+      </div>
+
+      <!-- OPS -->
+      <div class="obj-panel" id="tab-ops">
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"אפשר מחיר בלי תמונות?"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>לא. <strong>צריך לראות את סוג הבד, הגודל, המצב והכתמים</strong> כדי לתמחר נכון. בלי תמונות המחיר יהיה ניחוש — ונגיע ונגלה שהמחיר לא מדויק. תמונות = הגנה על שני הצדדים.</p></div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"זה יישאר רטוב?"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>הפריט נשאר <strong>לח — לא רטוב</strong> (כמו אחרי כביסה). ייבוש ממוצע 6–12 שעות. מומלץ לפתוח חלונות, להפעיל מאוורר, ולא לשים על הפריט חפצים כבדים בזמן הייבוש.</p></div>
+        </div>
+        <div class="obj-item">
+          <div class="obj-q" onclick="toggleObj(this)">
+            <div class="obj-q-text"><div class="obj-q-label">התנגדות</div><div class="obj-q-q">"שטיח על פרקט — יהיה נזק?"</div></div>
+            <span class="obj-arrow">▼</span>
+          </div>
+          <div class="obj-a"><div class="obj-a-label">התשובה</div><p>אנחנו עובדים <strong>עם מינימום מים ועם חומרים מותאמים</strong> — על פרקט טבעי ועל למינציה. מניחים הגנה תחת השטיח ועוקבים אחר הלחות. זה חלק מהמומחיות שלנו.</p></div>
+        </div>
+      </div>
+
+      <!-- HIDDEN -->
+      <div class="hidden-objs">
+        <h3>🔍 ההתנגדויות הסמויות (הכי חשובות)</h3>
+        <p style="color:rgba(255,255,255,.6);font-size:.88rem;margin-bottom:18px">אלה התנגדויות שהלקוח כמעט אף פעם לא אומר — אבל הן הסיבה האמיתית שהוא לא סוגר:</p>
+        <ul class="hidden-list">
+          <li>"אני לא מבין למה אתם שונים" — הבעיה הגדולה ביותר</li>
+          <li>"אני לא מבין למה אתם יקרים"</li>
+          <li>"אני לא מבין מה זה הזרקה-יניקה" — מונח טכני ללא ערך</li>
+          <li>"אני לא מבין למה פשתן מסובך"</li>
+          <li>"אני לא מבין למה מזגן דורש מומחיות"</li>
+          <li>"אני לא מבין מה הסיכון בעבודה זולה"</li>
+        </ul>
+      </div>
+
+      <!-- TOP 5 -->
+      <div class="top5">
+        <h3>5 השאלות שחוזרות ב-90% מהמקרים</h3>
+        <p style="color:rgba(255,255,255,.55);font-size:.85rem;margin-bottom:22px;text-align:center">אם הלקוח מקבל תשובה לאלה — עוד לפני ששאל — אחוזי הסגירה עולים דרמטית</p>
+        <div class="top5-grid">
+          <div class="top5-item"><span class="em">💰</span><p>למה אתם יקרים יותר?</p></div>
+          <div class="top5-item"><span class="em">🧼</span><p>כל הכתמים ירדו?</p></div>
+          <div class="top5-item"><span class="em">❄️</span><p>למה ניקוי מזגן עולה ככה?</p></div>
+          <div class="top5-item"><span class="em">🛡️</span><p>איך אני יודע שאתם מקצועיים?</p></div>
+          <div class="top5-item"><span class="em">🤔</span><p>למה לבחור בכם ולא במישהו זול?</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     WHATSAPP SCRIPTS
+════════════════════════════════════════════════════ -->
+<section class="s-white" id="scripts">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">סקריפטים מוכנים</div>
+      <h2 class="sec-title">הודעות <span>וואטסאפ</span> מוכנות להעתקה</h2>
+      <p class="sec-sub">הטקסטים האמיתיים שBeClean שולחת ללקוחות — להעתיק ישירות</p>
+      <div class="bar"></div>
+    </div>
+
+    <div class="wa-grid fi">
+
+      <div class="wa-card">
+        <div class="wa-head">
+          <h3>💬 תשובה להתנגדות מחיר</h3>
+          <button class="wa-copy" onclick="copyText('wa1',this)">העתק</button>
+        </div>
+        <div class="wa-body">
+          <div class="wa-bubble" id="wa1">היי, חשוב לי לציין המחיר שלנו משקף את רמת השירות, האיכות והמקצועיות שלנו.
+כחברה עם ניסיון של שנים בתחום ניקוי הריפוד והספות, אנחנו מתמחים בכל סוגי הבדים ומעניקים אחריות מלאה על כל ניקוי.
+
+לפעמים שווה להשקיע קצת יותר כדי לקבל שירות מקצועי, אחראי ושקט נפשי.
+לצערנו, בתחום הזה נתקלנו בהרבה עבודות לא מקצועיות שגרמו לנזקים – לכן אצלנו תקבלו עבודה עם קבלות והבטחה לאיכות מלאה.
+
+בנוסף, כל הצוות שלנו עבר הכשרה מקצועית וקפדנית, כך שתוכל להיות בטוח שהניקוי מתבצע בצורה בטוחה ומדויקת, עם תשומת לב לכל פרט.
+אנחנו מאמינים שבעבודה מקצועית אין קיצורי דרך, ולכן אנו מתחייבים להעניק לך שירות איכותי, אמין ויסודי, שייתן לך אחריות ותוצאות מדהימות!
+לפעמים המחיר הזול יכול לעלות ביוקר, ולכן אנחנו כאן כדי להציע לך את הטוב ביותר.
+נשמח לתת לך את השירות שלנו 🥰</div>
+          <div class="wa-time">נשלח ✓✓</div>
+        </div>
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-head">
+          <h3>🔧 הסבר התהליך (הזרקה-יניקה)</h3>
+          <button class="wa-copy" onclick="copyText('wa2',this)">העתק</button>
+        </div>
+        <div class="wa-body">
+          <div class="wa-bubble" id="wa2">קצת על העבודה שלנו,
+אנחנו חברה שמתמחה בניקוי ריפודים בשיטת הזרקה ויניקה בבית הלקוח.
+✨ בתהליך הניקוי שלנו אנו מתחילים בריסוס חומר אנטיבקטריאלי מיוחד שממיס ומרים את האבק, הלכלוך והחיידקים מהריפוד.
+לאחר מכן עוברים עם מכונה מקצועית שמזריקה מים בלחץ גבוה ושואבת אותם בחזרה – וכך הריפוד מתנקה לעומק.
+
+💧 בסיום הריפוד נשאר לח כמו אחרי כביסה, וזמן הייבוש הממוצע הוא בין 6 ל־12 שעות.
+✔️ מתאים לכל סוגי הריפודים – ספות, מזרנים ושטיחים.
+בסיס מיטה/ מושבים וכו..</div>
+          <div class="wa-time">נשלח ✓✓</div>
+        </div>
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-head">
+          <h3>📋 התחייבות ומדיניות כתמים</h3>
+          <button class="wa-copy" onclick="copyText('wa3',this)">העתק</button>
+        </div>
+        <div class="wa-body">
+          <div class="wa-bubble" id="wa3">התחייבות שלנו:
+אנחנו מתחייבים להסרת אבק, לכלוך, חיידקים וריחות לא נעימים.
+
+לגבי כתמים – חשוב להבין: לא תמיד ניתן להסיר כתמים באופן מלא, מאחר שזה תלוי בסוג הבד, סוג הכתם, מקורו והאם הוא קיים במשך שנים ונטמע בריפוד.
+
+מה שאנחנו כן יכולים להבטיח:
+✔️ שימוש בציוד ובחומרים המתקדמים והאיכותיים ביותר בשוק.
+✔️ לכל סוג בד יש את החומר והטכניקה המותאמים לו להסרה מיטבית של כתמים ולשמירה על איכות הבד.
+✔️ ניסיון של שנים וידע מקצועי המאפשר לעובדים שלנו בשטח למצות את מירב המאמצים והיכולת להסרת הכתמים הקיימים.
+
+התוצאה: ניקוי יסודי, מקצועי ובטוח, עם שמירה על איכות הריפוד ושקט נפשי מלא.</div>
+          <div class="wa-time">נשלח ✓✓</div>
+        </div>
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-head">
+          <h3>❄️ ניקוי מזגן — מה כולל</h3>
+          <button class="wa-copy" onclick="copyText('wa4',this)">העתק</button>
+        </div>
+        <div class="wa-body">
+          <div class="wa-bubble" id="wa4">❄️ ניקוי מזגן מקצועי כולל:
+✔️ ניקוי פילטרים
+✔️ ניקוי וחיטוי התריסים
+✔️ ניקוי מאיץ (טורבינה)
+✔️ ניקוי וחיטוי הסוללה
+
+✨ למה זה חשוב?
+ניקוי יסודי משפר את איכות האוויר בבית, מאריך את חיי המזגן, חוסך בצריכת חשמל ומבטיח קירור יעיל ובריא.
+
+התהליך כולל:
+✔️ ניקוי פילטרים – פירוק ושטיפה יסודית להסרת אבק ולכלוך שהצטברו.
+✔️ חיטוי עמוק של רכיבי המזגן הפנימיים – כולל הסוללה (המעבה הפנימי), למניעת הצטברות חיידקים ועובש.
+✔️ ניקוי בריכת הניקוז – שאיבה, שטיפה יסודית ופתיחת סתימות למניעת נזילות וריחות לא נעימים.
+✔️ בדיקת תקינות כללית – ווידוא זרימה תקינה של אוויר ומים להבטחת פעילות מיטבית של המזגן.
+
+💨 תוצאה: שיפור משמעותי באיכות האוויר, קירור יעיל יותר, הפחתת תקלות והארכת חיי המזגן.
+
+🏠 בנוסף, ניתן לבצע ניקוי מקצועי של כל תריסי הבית מאבק ועובש, לשמירה על סביבה נקייה ובריאה – שירות זה ניתן בתוספת תשלום</div>
+          <div class="wa-time">נשלח ✓✓</div>
+        </div>
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-head">
+          <h3>📝 מה חשוב לדעת לפני שנגיע</h3>
+          <button class="wa-copy" onclick="copyText('wa5',this)">העתק</button>
+        </div>
+        <div class="wa-body">
+          <div class="wa-bubble" id="wa5">כמה דברים שחשוב לדעת לפני שנגיע
+1. ניקוי סטנדרטי לוקח בין 40 דקות לשעה וחצי🕙
+2. עד לייבוש מלא לוקח בממוצע בין 6-12 שעות. ישנם גם מקרים שעד ייבוש מלא יעברו 24 שעות ואף יותר! זמן הייבוש תלוי בהרבה משתנים כגון: סוג הבד, מיקום הפריט בבית, האם ישנו אוורור, עונות השנה ועוד..🌪️
+3. כתמים! BeClean משתמשת בחומרים הכי מתקדמים ובציוד הכי מתקדם וטוב שיש היום בתחום ניקוי הריפודים, ועדיין יכולים להיות מקרים בהם לא נוכל להסיר את הכתם במלואו. במה זה תלוי? בסוג הבד ובסוג הכתם. לדוגמא כתמים שנוצרו מאקונומיקה, לק, דיו, שמן, דם, שתן, חומרי ניקוי שלא מתאימים לסוג הבד וכו׳ עלולים לא לרדת במהלך הניקוי ועל כן אנו לא מתחייבים ל100% הסרת כתמים. ההתחייבות היא לניקוי מלא וחיטוי מלא בלבד.🧼
+4. לעיתים השחרות מסויימת בסוגי ריפודים שונים יכולים להיווצר בעקבות בלאי/שחיקה של הריפוד ובמקרים אלו לא יהיה ניתן להחזיר את הריפוד לקדמותו.
+5. אנו ממליצים בחום ביום שלפני הניקוי לעבור על הפריט אותו אנו עתידים לנקות ולבדוק היטב שלא נפל שום דבר יקר ערך, וזאת מכיוון שבמהלך השאיבה פריטים הללו יכולים להכנס לתוך השואב יחד עם כל הלכלוך.
+6. לעיתים יש שיערות שנתקעות בסיב הבד ולא ניתן להסירן באופן מוחלט.
+7. אופן התשלום הוא במזומן/ אשראי/ העברה בנקאית, אלא אם כן סוכם אחרת.
+8. במידה ורוצים לבטל/לדחות יש להודיע לנו 48 שעות לפני מועד הניקוי הנקבע
+נתראה בניקוי🥰</div>
+          <div class="wa-time">נשלח ✓✓</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     AUDIENCE
+════════════════════════════════════════════════════ -->
+<section class="s-gray" id="audience">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">מי הלקוח שלנו</div>
+      <h2 class="sec-title">קהל <span>היעד</span></h2>
+      <div class="bar"></div>
+    </div>
+    <div class="aud-card fi">
+      <div class="aud-avatar">
+        <div class="aud-circle">👤</div>
+        <div class="aud-name">הלקוח המושלם</div>
+        <div class="aud-age">גיל 30–65</div>
+      </div>
+      <div class="aud-traits">
+        <div class="trait"><span class="em">🏠</span> בעל דירה / בית</div>
+        <div class="trait"><span class="em">💼</span> הכנסה ביניים-גבוהה</div>
+        <div class="trait"><span class="em">✨</span> מעריך ניקיון ומטופח</div>
+        <div class="trait"><span class="em">🛋️</span> השקיע בריהוט איכותי</div>
+        <div class="trait"><span class="em">⭐</span> מחפש שירות מקצועי</div>
+        <div class="trait"><span class="em">📱</span> מושפע מביקורות ולמצות</div>
+        <div class="trait"><span class="em">👨‍👩‍👧</span> משפחה עם ילדים / חיות</div>
+        <div class="trait"><span class="em">🏆</span> מעדיף איכות על פני מחיר</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     CONTENT STRATEGY
+════════════════════════════════════════════════════ -->
+<section class="s-white" id="content">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">אינסטגרם ותוכן</div>
+      <h2 class="sec-title">אסטרטגיית <span>תוכן</span></h2>
+      <p class="sec-sub">3 סוגי תוכן שעובדים הכי טוב ל-BeClean</p>
+      <div class="bar"></div>
+    </div>
+    <div class="g3 fi">
+      <div class="cont-card"><span class="em">📸</span><h3>לפני ואחרי</h3><p>התוכן הכי חזק. מראה ערך בצורה ויזואלית מיידית. כל ניקוי הוא תוכן פוטנציאלי.</p></div>
+      <div class="cont-card"><span class="em">💧</span><h3>מים מלוכלכים</h3><p>סרטונים של המים השחורים שיוצאים ממחישים ערך בצורה שמגיחה ל-viral.</p></div>
+      <div class="cont-card"><span class="em">📚</span><h3>מומחיות ועצות</h3><p>הסברים על פשתן, כותנה, מזגנים, כתמים. בונה אמון ומיצוב מומחיות.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     PARTNERSHIPS
+════════════════════════════════════════════════════ -->
+<section class="s-gray" id="partnerships">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">שיתופי פעולה</div>
+      <h2 class="sec-title">מודל <span>המשפיענים</span></h2>
+      <div class="bar"></div>
+    </div>
+    <div class="flow-box fi">
+      <div class="flow-inner">
+        <div class="flow-step"><div class="flow-dot">🤝</div><h3>זיהוי משפיען</h3><p>בעל וילה, יוצר תוכן עם קהל רלוונטי</p></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-step"><div class="flow-dot">🛋️</div><h3>ניקוי חינם</h3><p>1–2 פריטים ללא תשלום תמורת תוכן</p></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-step"><div class="flow-dot">📱</div><h3>3–5 סטוריז</h3><p>לפני ואחרי, חוויה אישית, המלצה אמיתית</p></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-step"><div class="flow-dot">📈</div><h3>לידים חדשים</h3><p>חשיפה לאלפי עוקבים ממוקדים</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STRENGTHS
+════════════════════════════════════════════════════ -->
+<section class="s-dark" id="strengths">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">למה BeClean</div>
+      <h2 class="sec-title" style="color:#fff"><span style="color:var(--gold)">חוזקות</span> החברה</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="g4 fi">
+      <div class="str-card"><span class="em">🏆</span><p>5+ שנות ניסיון מוכחות</p></div>
+      <div class="str-card"><span class="em">🧵</span><p>התמחות בבדים מורכבים</p></div>
+      <div class="str-card"><span class="em">❄️</span><p>מומחי מזגנים ו-VRF</p></div>
+      <div class="str-card"><span class="em">⭐</span><p>מאות ביקורות חיוביות</p></div>
+      <div class="str-card"><span class="em">👥</span><p>אלפי לקוחות מרוצים</p></div>
+      <div class="str-card"><span class="em">🤲</span><p>שירות אישי ואחריות</p></div>
+      <div class="str-card"><span class="em">🔬</span><p>הכשרה מקצועית לעובדים</p></div>
+      <div class="str-card"><span class="em">💬</span><p>תיאום ציפיות ישיר ויושר</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     CHALLENGES + GROWTH
+════════════════════════════════════════════════════ -->
+<section class="s-gray" id="challenges">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">אתגרים ופיתרונות</div>
+      <h2 class="sec-title"><span>אתגרים</span> להתמודד איתם</h2>
+      <p class="sec-sub">הפוטנציאל הגדול ביותר של BeClean נמצא בשיפור התפעול</p>
+      <div class="bar"></div>
+    </div>
+    <div class="g2 fi">
+      <div class="chal-card"><h3>🗂️ אין CRM מסודר</h3><p>לידים נופלים, אין סטטוסים, לקוחות נשכחים. <strong>פתרון: Monday CRM.</strong></p></div>
+      <div class="chal-card"><h3>⚡ אוטומציות כמעט לא קיימות</h3><p>עבודה ידנית, בזבוז זמן. <strong>פתרון: פולואפ אוטומטי WhatsApp.</strong></p></div>
+      <div class="chal-card"><h3>💰 מעקב תשלומים בוואטסאפ</h3><p>לא מקצועי, קשה לעקוב. <strong>פתרון: לוח תשלומים ב-Monday.</strong></p></div>
+      <div class="chal-card"><h3>📊 אין דאטה ודשבורד</h3><p>אין מעקב אחר לידים, סגירות, עלות ליד. <strong>פתרון: Dashboard P&L.</strong></p></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     GROWTH OPPORTUNITIES
+════════════════════════════════════════════════════ -->
+<section class="s-blue" id="growth">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">אסטרטגיה</div>
+      <h2 class="sec-title" style="color:#fff">הזדמנויות <span style="color:var(--gold-bright)">צמיחה</span></h2>
+      <div class="bar"></div>
+    </div>
+    <div class="g2 fi">
+      <div class="grow-card gold" style="grid-column:1/-1">
+        <div class="grow-icon">❄️</div>
+        <div>
+          <h3 style="color:#FFE082;font-size:1.15rem">🥇 מזגנים — מנוע הצמיחה הראשי</h3>
+          <p>רוב הלקוחות לא מנקים מזגנים מקצועית. VRF = לקוחות יוקרה עם ערך עסקי גבוה במיוחד. זה התחום שמשגר את BeClean קדימה — להגדיל נפח, להציג תמחור ברור, ולעשות תוכן ממוקד על מזגנים.</p>
+        </div>
+      </div>
+      <div class="grow-card">
+        <div class="grow-icon">🤖</div>
+        <div>
+          <h3>🥈 ייעול ובקרה — CRM + ManyChat</h3>
+          <p>בניית מערכת שקולטת ליד, שולחת פולואפ אוטומטי ב-ManyChat, עוקבת אחריו ב-Monday CRM ומונעת נפילת לידים. הגדלת סגירות <strong>ללא הגדלת תקציב פרסום</strong>.</p>
+        </div>
+      </div>
+      <div class="grow-card">
+        <div class="grow-icon">✨</div>
+        <div>
+          <h3>🥉 פוליש לרצפות — בהמשך</h3>
+          <p>תחום עם פוטנציאל גבוה לעתיד — בתים חדשים, בתי יוקרה, שיפוצים. שוק גדול שעדיין לא מנוצל על ידי BeClean. יכנס לפוקוס לאחר ייצוב מנוע המזגנים וה-CRM.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     MONDAY BOARDS
+════════════════════════════════════════════════════ -->
+<section class="s-white" id="crm">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">תפעול ו-CRM</div>
+      <h2 class="sec-title">הלוחות שצריכים <span>ב-Monday</span></h2>
+      <p class="sec-sub">המבנה שיהפוך את BeClean למכונה תפעולית מסודרת</p>
+      <div class="bar"></div>
+    </div>
+    <div class="g3 fi">
+      <div class="board-card">
+        <div class="board-head"><span class="em">📋</span><h3>לוח לידים</h3></div>
+        <div class="board-body">
+          <div class="pill p-blue">🔵 ליד חדש</div>
+          <div class="pill p-yellow">📸 ממתין לתמונות</div>
+          <div class="pill p-yellow">💰 הצעת מחיר</div>
+          <div class="pill p-purple">⏳ ממתין לסגירה</div>
+          <div class="pill p-green">✅ נסגר</div>
+          <div class="pill p-red">❌ לא נסגר</div>
+        </div>
+      </div>
+      <div class="board-card">
+        <div class="board-head"><span class="em">🔧</span><h3>לוח עבודות</h3></div>
+        <div class="board-body">
+          <div class="pill p-blue">📅 תאריך עבודה</div>
+          <div class="pill p-yellow">👷 עובד אחראי</div>
+          <div class="pill p-green">👤 פרטי לקוח</div>
+          <div class="pill p-purple">🛋️ סוג שירות</div>
+          <div class="pill p-gray">💵 סכום</div>
+        </div>
+      </div>
+      <div class="board-card">
+        <div class="board-head"><span class="em">💰</span><h3>לוח תשלומים</h3></div>
+        <div class="board-body">
+          <div class="pill p-green">✅ שולם</div>
+          <div class="pill p-red">❌ לא שולם</div>
+          <div class="pill p-yellow">💳 מקדמה</div>
+          <div class="pill p-red">⚠️ חוב פתוח</div>
+        </div>
+      </div>
+      <div class="board-card">
+        <div class="board-head"><span class="em">👥</span><h3>לוח עובדים</h3></div>
+        <div class="board-body">
+          <div class="pill p-blue">📊 מחזור</div>
+          <div class="pill p-green">💰 עמלות</div>
+          <div class="pill p-yellow">📈 ביצועים</div>
+        </div>
+      </div>
+      <div class="board-card">
+        <div class="board-head"><span class="em">📊</span><h3>לוח P&L</h3></div>
+        <div class="board-body">
+          <div class="pill p-green">📈 הכנסות</div>
+          <div class="pill p-red">📉 הוצאות</div>
+          <div class="pill p-blue">💰 רווח נקי</div>
+        </div>
+      </div>
+      <div class="board-card">
+        <div class="board-head"><span class="em">🤝</span><h3>לוח שיתופי פעולה</h3></div>
+        <div class="board-body">
+          <div class="pill p-blue">📱 שם משפיען</div>
+          <div class="pill p-yellow">📅 תאריך</div>
+          <div class="pill p-green">✅ סטטוס</div>
+          <div class="pill p-gray">👁️ כמות צפיות</div>
+          <div class="pill p-purple">🎯 לידים שהגיעו</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     BRAND VOICE
+════════════════════════════════════════════════════ -->
+<section class="s-dark" id="voice">
+  <div class="container">
+    <div class="fi">
+      <div class="sec-label">הקול שלנו</div>
+      <h2 class="sec-title" style="color:#fff">משפטי <span style="color:var(--gold)">המותג</span></h2>
+      <p class="sec-sub">כל מודעה, סטורי, שיחת מכירה ועמוד נחיתה צריכים להעביר את המסרים האלה</p>
+      <div class="bar"></div>
+    </div>
+    <div class="g3 fi">
+      <div class="quote-card"><p>מקצועיות שעושה את ההבדל</p></div>
+      <div class="quote-card"><p>מומחיות, אחריות ושקט נפשי</p></div>
+      <div class="quote-card"><p>לא רק מנקים — שומרים על מה שחשוב לכם</p></div>
+    </div>
+    <div class="brand-4 fi">
+      <div class="brand-4-title">4 מסרים — לב המותג</div>
+      <div class="brand-4-row">
+        <div class="brand-4-item"><span class="em">🧼</span><p>מומחיות</p></div>
+        <div class="brand-4-item"><span class="em">🛡️</span><p>אחריות</p></div>
+        <div class="brand-4-item"><span class="em">🏡</span><p>בית בריא</p></div>
+        <div class="brand-4-item"><span class="em">😌</span><p>שקט נפשי</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     MISSION
+════════════════════════════════════════════════════ -->
+<section class="s-gray" id="mission">
+  <div class="container">
+    <div class="mission-box fi">
+      <span class="big-em">🎯</span>
+      <h2>המשימה המרכזית של מנהל השיווק</h2>
+      <p style="color:var(--text);font-size:1.05rem;margin-bottom:8px">לא רק להביא לידים — להביא <strong>לידים חמים וטובים</strong>, אחרי שעברו משפך חזק ואמיתי.</p>
+      <p style="color:var(--text);font-size:.95rem;margin-bottom:32px">ליד שהגיע מוכן — כבר מבין את הערך, יודע מה הוא מקבל, ולא מתמקח על מחיר.</p>
+
+      <div style="background:var(--bg);border-radius:16px;padding:24px 28px;margin-bottom:32px;text-align:right">
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:16px">המשפך שבונים</div>
+        <div class="mission-flow" style="margin:0;justify-content:flex-start;gap:6px;flex-wrap:wrap">
+          <span class="m-step" style="background:#E8F5E9;color:#2E7D32">📣 תוכן ממוקד</span>
+          <span class="m-arr">→</span>
+          <span class="m-step" style="background:#E3F2FD;color:#1565C0">💬 ManyChat / וואטסאפ</span>
+          <span class="m-arr">→</span>
+          <span class="m-step" style="background:#FFF8E1;color:#F57F17">🔥 ליד חם ומוכן</span>
+          <span class="m-arr">→</span>
+          <span class="m-step" style="background:#F3E5F5;color:#6A1B9A">🤝 סגירה מהירה</span>
+          <span class="m-arr">→</span>
+          <span class="m-step" style="background:#E8F5E9;color:#2E7D32">🔄 לקוח חוזר</span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px;text-align:right">
+        <div style="background:var(--red-bg);border-right:4px solid var(--red);border-radius:12px;padding:18px 20px">
+          <div style="font-size:.75rem;font-weight:700;color:var(--red);margin-bottom:6px">ליד קר (מה שיש עכשיו)</div>
+          <p style="font-size:.88rem;color:var(--text);line-height:1.6">פונה, שואל מחיר, מתמקח, נעלם. לא מבין למה BeClean יקרה יותר.</p>
+        </div>
+        <div style="background:var(--green-bg);border-right:4px solid var(--green);border-radius:12px;padding:18px 20px">
+          <div style="font-size:.75rem;font-weight:700;color:var(--green);margin-bottom:6px">ליד חם (מה שבונים)</div>
+          <p style="font-size:.88rem;color:var(--text);line-height:1.6">ראה תוכן, הבין את הערך, כבר "מכור" לפני שדיבר — שואל "מתי אפשר?"</p>
+        </div>
+      </div>
+
+      <p class="final">המשפך הנכון עושה את העבודה <strong>לפני</strong> שאיש המכירות מרים טלפון. תוכן שמסביר + אוטומציה שמחמם + CRM שעוקב = לידים שסוגרים מהר, בלי להתמקח על מחיר.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="beclean-logo.jpg" alt="BeClean" class="ft-logo">
+  <div class="ft-brand">Be<span>Clean</span></div>
+  <div class="ft-divider"></div>
+  <p>שירותי ניקוי מתקדמים · מומחיות, אחריות ושקט נפשי</p>
+</footer>
+
+<script>
+// Progress bar + nav
+window.addEventListener('scroll',()=>{
+  const st=document.documentElement.scrollTop;
+  const sh=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  document.getElementById('prog').style.width=(st/sh*100)+'%';
+  document.getElementById('navbar').classList.toggle('show',st>80);
+});
+
+// Fade in observer
+new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); });
+},{threshold:0.08}).observe(document.body);
+
+// Observe all fi elements
+document.querySelectorAll('.fi').forEach(el=>{
+  new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); });
+  },{threshold:0.08}).observe(el);
+});
+
+// Tabs
+function showTab(id){
+  document.querySelectorAll('.obj-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.obj-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Accordion
+function toggleObj(el){
+  const item=el.closest('.obj-item');
+  item.classList.toggle('open');
+}
+
+// Copy
+function copyText(id,btn){
+  const text=document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✓ הועתק!';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='העתק';btn.classList.remove('copied');},2000);
+  });
+}
+</script>
+</body>
+</html>
